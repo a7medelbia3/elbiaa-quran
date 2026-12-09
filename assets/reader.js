@@ -94,7 +94,7 @@
   function loadWords(){
     if(wdata)return Promise.resolve(wdata);
     if(wload)return wload;
-    wload=fetch('../data/words/'+pad(S.n)+'.json?v=10').then(function(r){
+    wload=fetch('../data/words/'+pad(S.n)+'.json?v=11').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){wdata=d||{};return wdata}).catch(function(){wdata=null;wload=null;return {}});
     return wload;
@@ -102,7 +102,7 @@
   function loadTiming(){
     if(timings)return Promise.resolve(timings);
     if(tload)return tload;
-    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=10').then(function(r){
+    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=11').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){timings=d||{};return timings}).catch(function(){timings=null;tload=null;return {}});
     return tload;
@@ -129,8 +129,9 @@
       if(info){
         var pos=info[0]||'', state=info[1]||'', root=info[2]||'', gloss=info[3]||'', en=info[4]||'';
         if(pos)rows.push(['النوع',esc(pos)+(state?' · '+esc(state):'')]);
-        if(root)rows.push(['الجذر','<span class="root">'+esc(root)+'</span>'+(gloss?' — '+esc(gloss):'')]);
-        if(!gloss&&en)rows.push(['المعنى','<span dir="ltr">'+esc(en)+'</span>']);
+        if(root)rows.push(['الجذر','<span class="root">'+esc(root)+'</span>']);
+        if(gloss)rows.push(['معنى الجذر','<span style="font-size:.9em">'+esc(gloss)+'</span>']);
+        if(en)rows.push(['المعنى','<span dir="ltr">'+esc(en)+'</span>']);
       }
       var html=rows.map(function(r){return '<div class="wr"><span class="wk">'+r[0]+'</span><span class="wv">'+r[1]+'</span></div>'}).join('');
       html+='<div class="note">اضغط أي كلمة تانية تشوف معناها · الجذر والنوع من القرآن الكريم المُعرب (Quranic Arabic Corpus)</div>';
