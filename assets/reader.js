@@ -72,7 +72,7 @@
   var cur=null, repeat=false, full=false;
   var player=document.getElementById('player');
   var pPlay=document.getElementById('pPlay'), pTitle=document.getElementById('pTitle'),
-      pSub=document.getElementById('pSub'), bar=document.querySelector('#progress i'),
+      pSub=document.getElementById('pSub'), bar=document.querySelector('.progress i'),
       pRepeat=document.getElementById('pRepeat'), pFull=document.getElementById('pFull');
   function ayahUrl(a){return 'https://everyayah.com/data/'+reciter().ayah+'/'+pad(S.n)+pad(a)+'.mp3'}
   function fullUrl(){var r=reciter();return r.full?r.full.server+pad(S.n)+'.mp3':null}
