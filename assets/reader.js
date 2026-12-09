@@ -89,14 +89,109 @@
   function highlight(a){
     ayahEls.forEach(function(el){el.classList.toggle('playing',+el.dataset.a===a)});
   }
+  /* ---------- word by word: data, popover, timed highlight ---------- */
+  var wdata=null,wload=null,timings=null,tload=null,win=null,pendingSeek=null;
+  function loadWords(){
+    if(wdata)return Promise.resolve(wdata);
+    if(wload)return wload;
+    wload=fetch('../data/words/'+pad(S.n)+'.json').then(function(r){return r.json()})
+      .then(function(d){wdata=d||{};return wdata}).catch(function(){wdata={};return wdata});
+    return wload;
+  }
+  function loadTiming(){
+    if(timings)return Promise.resolve(timings);
+    if(tload)return tload;
+    tload=fetch('../data/timing/'+pad(S.n)+'.json').then(function(r){return r.json()})
+      .then(function(d){timings=d||{};return timings}).catch(function(){timings={};return timings});
+    return tload;
+  }
+  var wcard=document.getElementById('wcard');
+  if(!wcard){
+    wcard=document.createElement('div');wcard.id='wcard';
+    wcard.innerHTML='<div class="wh"><span class="ww"></span><button class="wx" aria-label="إغلاق">✕</button></div><div class="wb"></div>';
+    document.body.appendChild(wcard);
+    wcard.querySelector('.wx').addEventListener('click',function(){wcard.classList.remove('on')});
+  }
+  function esc(t){return String(t==null?'':t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function showWord(span){
+    var ayahEl=span.closest('.ayah'); if(!ayahEl)return;
+    var ay=+ayahEl.dataset.a, q=+span.dataset.q;
+    document.querySelectorAll('.w.tapped').forEach(function(x){x.classList.remove('tapped')});
+    span.classList.add('tapped');
+    wcard.querySelector('.ww').textContent=span.textContent;
+    wcard.querySelector('.wb').innerHTML='<div class="wr"><span class="wk">جاري…</span></div>';
+    wcard.classList.add('on');
+    loadWords().then(function(d){
+      var list=d[ay]||[], info=list[q-1];
+      var rows=[];
+      if(info){
+        var pos=info[0]||'', state=info[1]||'', root=info[2]||'', gloss=info[3]||'', en=info[4]||'';
+        if(pos)rows.push(['النوع',esc(pos)+(state?' · '+esc(state):'')]);
+        if(root)rows.push(['الجذر','<span class="root">'+esc(root)+'</span>'+(gloss?' — '+esc(gloss):'')]);
+        if(!gloss&&en)rows.push(['المعنى','<span dir="ltr">'+esc(en)+'</span>']);
+      }
+      var html=rows.map(function(r){return '<div class="wr"><span class="wk">'+r[0]+'</span><span class="wv">'+r[1]+'</span></div>'}).join('');
+      html+='<div class="note">اضغط أي كلمة تانية تشوف معناها · الجذر والنوع من القرآن الكريم المُعرب (Quranic Arabic Corpus)</div>';
+      wcard.querySelector('.wb').innerHTML=html;
+    });
+  }
+  var textBox=document.querySelector('.ayah-text');
+  if(textBox)textBox.addEventListener('click',function(e){
+    var w=e.target.closest('.w');
+    if(!w)return;
+    e.preventDefault();e.stopPropagation();
+    showWord(w);
+  });
+  document.addEventListener('click',function(e){
+    if(wcard.classList.contains('on')&&!wcard.contains(e.target)&&!e.target.closest('.w'))wcard.classList.remove('on');
+  });
+  function ayahWords(a){
+    var el=ayahEls.filter(function(x){return +x.dataset.a===a})[0];
+    return el?Array.prototype.slice.call(el.querySelectorAll('.w')):[];
+  }
+  function paintWord(a,segments,t){
+    var ws=ayahWords(a); if(!ws.length)return;
+    var on=null;
+    for(var i=0;i<segments.length;i++){
+      if(t>=segments[i][1]&&t<=segments[i][2]){on=segments[i][0];break}
+    }
+    ws.forEach(function(el){el.classList.toggle('on',on!==null&&+el.dataset.q===on)});
+  }
+  function clearWords(){document.querySelectorAll('.ayah .w.on').forEach(function(x){x.classList.remove('on')})}
   function play(a){
     cur=a; full=false;
-    audio.src=ayahUrl(a); audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
     showPlayer(); highlight(a); setIcon(true);
     pTitle.textContent='سورة '+S.name+' · آية '+QS.ar(a);
     var el=ayahEls.filter(function(x){return +x.dataset.a===a})[0];
     if(el&&!sel)select(el);
     saveLast(a);
+    clearWords();
+    loadTiming().then(function(T){
+      var rec=T&&T[reciterId];
+      if(rec&&rec.u&&rec.v&&rec.v[a]&&rec.v[a].length){
+        win={s:rec.v[a][0][1], e:rec.v[a][rec.v[a].length-1][2], segs:rec.v[a]};
+        if(audio.dataset.timed!==rec.u){
+          audio.dataset.timed=rec.u;
+          audio.src=rec.u;
+          pendingSeek=win.s;
+        }else{
+          try{audio.currentTime=Math.max(0,win.s/1000-0.06)}catch(err){}
+        }
+        audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
+      }else{
+        win=null;audio.dataset.timed='';
+        audio.src=ayahUrl(a);
+        audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
+      }
+    });
+  }
+  audio.addEventListener('loadedmetadata',function(){
+    if(pendingSeek!=null){try{audio.currentTime=Math.max(0,pendingSeek/1000-0.06)}catch(e){}pendingSeek=null}
+  });
+  function endOfAyah(){
+    clearWords();
+    if(repeat){win=null;audio.dataset.timed='';play(cur||1);return}
+    if(cur&&cur<S.total)play(cur+1); else {setIcon(false);toast('خلصت السورة')}
   }
   function playFull(){
     var u=fullUrl();
@@ -130,6 +225,11 @@
   });
   audio.addEventListener('timeupdate',function(){
     if(bar&&audio.duration)bar.style.width=(audio.currentTime/audio.duration*100)+'%';
+    if(win&&cur){
+      var t=audio.currentTime*1000;
+      if(t>=win.e){endOfAyah();return}
+      paintWord(cur,win.segs,t);
+    }
   });
   audio.addEventListener('pause',function(){setIcon(false)});
   audio.addEventListener('play',function(){setIcon(true)});
