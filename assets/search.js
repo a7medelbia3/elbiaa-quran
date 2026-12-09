@@ -17,12 +17,12 @@
     if(idx)return Promise.resolve(idx);
     if(loading)return loading;
     meta.textContent='جاري تجهيز البحث…';
-    loading=fetch('data/search.json').then(function(r){return r.json()}).then(function(d){idx=d;return d});
+    loading=fetch('data/search.json?v=4').then(function(r){return r.json()}).then(function(d){idx=d;return d});
     return loading;
   }
   function getText(s){
     if(textCache[s])return Promise.resolve(textCache[s]);
-    return fetch('data/text/'+String(s).padStart(3,'0')+'.json').then(function(r){return r.json()})
+    return fetch('data/text/'+String(s).padStart(3,'0')+'.json?v=4').then(function(r){return r.json()})
       .then(function(d){var m={};d.ayas.forEach(function(a){m[a.n]=a.t});textCache[s]=m;return m});
   }
   function digits(v){return v.replace(/[\u0660-\u0669]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)})}
