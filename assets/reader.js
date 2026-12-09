@@ -31,6 +31,7 @@
     saveLast(+el.dataset.a);
   }
   ayahEls.forEach(function(el){
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}});
     el.addEventListener('click',function(){
       select(el);
       var n=+el.dataset.a;
@@ -176,7 +177,7 @@
     var key=t.id+':'+n;
     if(cache[key])return Promise.resolve(cache[key]);
     var urls=[];
-    if(t.local)urls.push('data/tafsir/'+t.id+'/'+pad(n)+'.json');
+    if(t.local)urls.push('../data/tafsir/'+t.id+'/'+pad(n)+'.json');
     else urls.push('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/'+t.remote+'/'+n+'.json',
                    'https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/'+t.remote+'/'+n+'.json');
     function tryNext(i){

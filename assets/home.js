@@ -28,6 +28,21 @@
     });
   }
 
+  // saved marks
+  var mk=QS.get('q_marks',[]);
+  var mkBox=document.getElementById('marks');
+  if(mkBox&&mk.length){
+    mk.sort(function(a,b){return b.t-a.t});
+    var html='<div class="sec-title"><h2>علاماتك</h2><span>'+QS.ar(mk.length)+' علامة</span></div><div class="surah-grid">';
+    mk.slice(0,12).forEach(function(m){
+      var c=cards.filter(function(x){return +x.dataset.n===m.s})[0];
+      var nm=c?c.dataset.name:'سورة '+QS.ar(m.s);
+      html+='<a class="surah-card" href="'+QS.surahUrl(m.s,m.a)+'"><span class="no">'+QS.ar(m.a)+'</span><span class="nm"><b>'+nm+'</b><small>الآية '+QS.ar(m.a)+'</small></span><span class="arw">‹</span></a>';
+    });
+    html+='</div>';
+    mkBox.innerHTML=html;
+  }
+
   // settings selects
   var rec=document.getElementById('reciter');
   var taf=document.getElementById('tafsir');
