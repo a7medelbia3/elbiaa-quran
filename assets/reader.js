@@ -94,7 +94,7 @@
   function loadWords(){
     if(wdata)return Promise.resolve(wdata);
     if(wload)return wload;
-    wload=fetch('../data/words/'+pad(S.n)+'.json?v=12').then(function(r){
+    wload=fetch('../data/words/'+pad(S.n)+'.json?v=13').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){wdata=d||{};return wdata}).catch(function(){wdata=null;wload=null;return {}});
     return wload;
@@ -102,10 +102,19 @@
   function loadTiming(){
     if(timings)return Promise.resolve(timings);
     if(tload)return tload;
-    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=12').then(function(r){
+    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=13').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){timings=d||{};return timings}).catch(function(){timings=null;tload=null;return {}});
     return tload;
+  }
+  var mdata=null, mload=null;
+  function loadMeanings(){
+    if(mdata)return Promise.resolve(mdata);
+    if(mload)return mload;
+    mload=fetch('../data/meanings/'+pad(S.n)+'.json?v=13').then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.json();
+    }).then(function(d){mdata=d||{};return mdata}).catch(function(){mdata=null;mload=null;return {}});
+    return mload;
   }
   var wcard=document.getElementById('wcard');
   if(!wcard){
@@ -121,7 +130,7 @@
     var chips=M.tafsirs.map(function(t){
       return '<button class="tchip'+(t.id===cardTafsir?' on':'')+'" data-t="'+t.id+'">'+t.name+'</button>';
     }).join('');
-    return '<div class="wt"><div class="wth"><span>المعنى من التفسير</span>'
+    return '<div class="wt"><div class="wth"><span>تفسير الآية</span>'
       +'<button class="wfull" type="button">التفسير كامل</button></div>'
       +'<div class="wchips">'+chips+'</div>'
       +'<div class="wtxt" data-ay="'+ay+'"></div></div>';
@@ -139,6 +148,14 @@
       box.innerHTML='<span class="wload">مش قادر أجيب '+esc(t.name)+' دلوقتي. جرّب تفسير تاني.</span>';
     });
   }
+  function meaningFor(ay,q){
+    var list=(mdata&&mdata[ay])||[];
+    for(var i=0;i<list.length;i++){
+      var e=list[i];
+      if(q>=e.q&&q<e.q+(e.n||1))return e;
+    }
+    return null;
+  }
   function showWord(span){
     var ayahEl=span.closest('.ayah'); if(!ayahEl)return;
     var ay=+ayahEl.dataset.a, q=+span.dataset.q;
@@ -147,22 +164,37 @@
     wcard.querySelector('.ww').textContent=span.textContent;
     wcard.querySelector('.wb').innerHTML='<div class="wr"><span class="wk">جاري…</span></div>';
     wcard.classList.add('on');
-    loadWords().then(function(d){
-      var list=d[ay]||[], info=list[q-1];
+    Promise.all([loadWords(),loadMeanings()]).then(function(res){
+      var d=res[0]||{}, list=d[ay]||[], info=list[q-1];
       var rows=[];
       if(info){
         var pos=info[0]||'', state=info[1]||'', root=info[2]||'', gloss=info[3]||'';
         if(pos)rows.push(['النوع',esc(pos)+(state?' · '+esc(state):'')]);
-        if(root)rows.push(['الجذر','<span class="root">'+esc(root)+'</span>']);
-        if(gloss)rows.push(['معنى الجذر','<span style="font-size:.88em;color:var(--muted)">'+esc(gloss)+'</span>']);
+        if(root)rows.push(['الجذر','<span class="root">'+esc(root)+'</span>'
+          +(gloss?' <button class="wmore" type="button">معنى الجذر</button>':'')]);
+        if(gloss)rows.push(['','<span class="wgloss" hidden style="font-size:.88em;color:var(--muted)">'+esc(gloss)+'</span>']);
       }
-      var html=rows.map(function(r){return '<div class="wr"><span class="wk">'+r[0]+'</span><span class="wv">'+r[1]+'</span></div>'}).join('');
+      var html=rows.map(function(r){
+        return '<div class="wr"'+(r[0]?'':' hidden data-gloss="1"')+'><span class="wk">'+r[0]+'</span><span class="wv">'+r[1]+'</span></div>';
+      }).join('');
+      var m=meaningFor(ay,q);
+      if(m){
+        html+='<div class="wmean"><div class="wmh">معنى الكلمة في الآية</div>'
+          +'<div class="wmp">«'+esc(m.t)+'»</div>'
+          +'<div class="wmt">'+esc(m.m)+'</div>'
+          +'<div class="wmb">'+esc(m.b||'')+'</div></div>';
+      }
       html+=cardTafsirHtml(ay);
       wcard.querySelector('.wb').innerHTML=html;
       paintCardTafsir(ay);
     });
   }
   if(wcard)wcard.addEventListener('click',function(e){
+    if(e.target.closest('.wmore')){
+      var g=wcard.querySelector('.wgloss');
+      if(g){var row=g.closest('.wr'); if(row)row.hidden=false; g.hidden=!g.hidden;}
+      return;
+    }
     var chip=e.target.closest('.tchip');
     if(chip){
       cardTafsir=chip.dataset.t;
