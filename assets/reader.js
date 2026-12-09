@@ -173,6 +173,17 @@
       box.appendChild(b);
     });
   }
+  function normalizeTafsir(d){
+    if(!Array.isArray(d))return d;
+    var out={intro:null,ayat:{}};
+    d.forEach(function(item,i){
+      var t=(item.text||'').trim();
+      if(!t)return;
+      if(item.ayah==null){if(i===0)out.intro=t;return}
+      out.ayat[String(item.ayah)]=t;
+    });
+    return out;
+  }
   function fetchTafsir(t,n){
     var key=t.id+':'+n;
     if(cache[key])return Promise.resolve(cache[key]);
@@ -183,7 +194,7 @@
     function tryNext(i){
       if(i>=urls.length)return Promise.reject(new Error('fail'));
       return fetch(urls[i]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-        .then(function(d){cache[key]=d;return d})
+        .then(function(d){var n=normalizeTafsir(d);cache[key]=n;return n})
         .catch(function(){return tryNext(i+1)});
     }
     return tryNext(0);
