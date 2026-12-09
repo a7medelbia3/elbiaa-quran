@@ -166,22 +166,15 @@
     if(el&&!sel)select(el);
     saveLast(a);
     clearWords();
+    audio.src=ayahUrl(a);
+    audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
     loadTiming().then(function(T){
       var rec=T&&T[reciterId];
-      if(rec&&rec.u&&rec.v&&rec.v[a]&&rec.v[a].length){
-        win={s:rec.v[a][0][1], e:rec.v[a][rec.v[a].length-1][2], segs:rec.v[a]};
-        if(audio.dataset.timed!==rec.u){
-          audio.dataset.timed=rec.u;
-          audio.src=rec.u;
-          pendingSeek=win.s;
-        }else{
-          try{audio.currentTime=Math.max(0,win.s/1000-0.06)}catch(err){}
-        }
-        audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
+      var segs=rec&&rec.v&&rec.v[a];
+      if(segs&&segs.length){
+        win={segs:segs, s:segs[0][1], e:segs[segs.length-1][2]};
       }else{
-        win=null;audio.dataset.timed='';
-        audio.src=ayahUrl(a);
-        audio.play().catch(function(){toast('مش قادر يشغّل الصوت، جرّب تاني')});
+        win=null;
       }
     });
   }
@@ -225,10 +218,10 @@
   });
   audio.addEventListener('timeupdate',function(){
     if(bar&&audio.duration)bar.style.width=(audio.currentTime/audio.duration*100)+'%';
-    if(win&&cur){
-      var t=audio.currentTime*1000;
-      if(t>=win.e){endOfAyah();return}
-      paintWord(cur,win.segs,t);
+    if(win&&cur&&audio.duration){
+      var total=win.e-win.s;
+      var ratio=(audio.duration*1000)/total;
+      paintWord(cur,win.segs,audio.currentTime*1000*ratio+win.s);
     }
   });
   audio.addEventListener('pause',function(){setIcon(false)});
