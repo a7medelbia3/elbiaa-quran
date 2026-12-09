@@ -94,14 +94,14 @@
   function loadWords(){
     if(wdata)return Promise.resolve(wdata);
     if(wload)return wload;
-    wload=fetch('../data/words/'+pad(S.n)+'.json').then(function(r){return r.json()})
+    wload=fetch('../data/words/'+pad(S.n)+'.json?v=6').then(function(r){return r.json()})
       .then(function(d){wdata=d||{};return wdata}).catch(function(){wdata={};return wdata});
     return wload;
   }
   function loadTiming(){
     if(timings)return Promise.resolve(timings);
     if(tload)return tload;
-    tload=fetch('../data/timing/'+pad(S.n)+'.json').then(function(r){return r.json()})
+    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=6').then(function(r){return r.json()})
       .then(function(d){timings=d||{};return timings}).catch(function(){timings={};return timings});
     return tload;
   }
