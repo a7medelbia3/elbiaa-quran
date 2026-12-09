@@ -189,11 +189,17 @@
     if(cache[key])return Promise.resolve(cache[key]);
     var urls=[];
     if(t.local)urls.push('../data/tafsir/'+t.id+'/'+pad(n)+'.json');
-    else urls.push('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/'+t.remote+'/'+n+'.json',
-                   'https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/'+t.remote+'/'+n+'.json');
+    else urls.push('https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/'+t.remote+'/'+n+'.json',
+                   'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/'+t.remote+'/'+n+'.json');
+    function timedFetch(u,ms){
+      if(typeof AbortController==='undefined')return fetch(u);
+      var c=new AbortController(),timer=setTimeout(function(){c.abort()},ms);
+      return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(timer);return r},
+        function(e){clearTimeout(timer);throw e});
+    }
     function tryNext(i){
       if(i>=urls.length)return Promise.reject(new Error('fail'));
-      return fetch(urls[i]).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      return timedFetch(urls[i],20000).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
         .then(function(d){var n=normalizeTafsir(d);cache[key]=n;return n})
         .catch(function(){return tryNext(i+1)});
     }
@@ -204,11 +210,16 @@
     tRef.dataset.a=a;
     tRef.textContent='سورة '+S.name+' · الآية '+QS.ar(a);
     tBody.innerHTML='<div class="note">جاري التحميل…</div>';
+    var hint=setTimeout(function(){
+      if(tBody.querySelector('.note'))tBody.innerHTML='<div class="note">جاري التحميل… التفسير ده طويل شوية، استنى لحظة.</div>';
+    },7000);
     fetchTafsir(t,a).then(function(d){
+      clearTimeout(hint);
       var txt=(d.ayat&&(d.ayat[String(a)]||d.ayat[a]))||'';
       if(!txt){tBody.innerHTML='<div class="note">التفسير مش متوفر للآية دي في '+t.name+'.</div>';return}
       tBody.textContent=txt;
     }).catch(function(){
+      clearTimeout(hint);
       tBody.innerHTML='<div class="note">مش قادر أجيب التفسير دلوقتي. جرّب تاني أو اختار تفسير تاني.</div>';
     });
   }
