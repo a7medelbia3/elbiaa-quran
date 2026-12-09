@@ -94,7 +94,7 @@
   function loadWords(){
     if(wdata)return Promise.resolve(wdata);
     if(wload)return wload;
-    wload=fetch('../data/words/'+pad(S.n)+'.json?v=13').then(function(r){
+    wload=fetch('../data/words/'+pad(S.n)+'.json?v=14').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){wdata=d||{};return wdata}).catch(function(){wdata=null;wload=null;return {}});
     return wload;
@@ -102,7 +102,7 @@
   function loadTiming(){
     if(timings)return Promise.resolve(timings);
     if(tload)return tload;
-    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=13').then(function(r){
+    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=14').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){timings=d||{};return timings}).catch(function(){timings=null;tload=null;return {}});
     return tload;
@@ -111,7 +111,7 @@
   function loadMeanings(){
     if(mdata)return Promise.resolve(mdata);
     if(mload)return mload;
-    mload=fetch('../data/meanings/'+pad(S.n)+'.json?v=13').then(function(r){
+    mload=fetch('../data/meanings/'+pad(S.n)+'.json?v=14').then(function(r){
       if(!r.ok)throw new Error(r.status);return r.json();
     }).then(function(d){mdata=d||{};return mdata}).catch(function(){mdata=null;mload=null;return {}});
     return mload;
