@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a7medelbia3.github.io/elbiaa-quran/sitemap.xml

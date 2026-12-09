@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القرآن الكريم - قراءة واستماع وتفسير | أ. أحمد البياع</title>
+<meta name="description" content="المصحف الشريف كامل: قراءة بالنص العثماني، استماع آية بآية، خمسة تفاسير، وبحث في آيات القرآن. إعداد أ. أحمد البياع.">
+<link rel="canonical" href="https://a7medelbia3.github.io/elbiaa-quran/">
+<meta name="theme-color" content="#FAF7F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="القرآن الكريم - أ. أحمد البياع">
+<meta property="og:title" content="القرآن الكريم - قراءة واستماع وتفسير | أ. أحمد البياع">
+<meta property="og:description" content="المصحف الشريف كامل: قراءة بالنص العثماني، استماع آية بآية، خمسة تفاسير، وبحث في آيات القرآن. إعداد أ. أحمد البياع.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Zain:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('q_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body><header class="top"><div class="wrap">
+  <a class="brand" href="index.html">
+    <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7.5h7"/></svg></span>
+    <span><b>القرآن الكريم</b><small>إعداد أ. أحمد البياع</small></span>
+  </a>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="search.html" aria-label="بحث في الآيات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a>
+  <button class="icon-btn" data-theme-toggle aria-label="الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>القرآن الكريم</h1>
+    <p>قراءة واستماع وتفسير وبحث في المصحف كامل</p>
+    <form class="searchbar" action="search.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input name="q" placeholder="ابحث في آيات القرآن…" aria-label="بحث في الآيات" autocomplete="off">
+      <button type="submit">بحث</button>
+    </form>
+  </section>
+  <div id="resume" style="display:none"></div>
+  <div class="toolbar">
+    <span class="lbl">القارئ</span>
+    <select id="reciter" class="pill" aria-label="القارئ"><option value="alafasy">مشاري العفاسي</option><option value="basit">عبد الباسط عبد الصمد (مرتل)</option><option value="husary">محمود خليل الحصري</option><option value="minshawi">محمد صديق المنشاوي (مرتل)</option><option value="basit_muj">عبد الباسط عبد الصمد (مجود)</option></select>
+    <span class="lbl">التفسير</span>
+    <select id="tafsir" class="pill" aria-label="التفسير"><option value="muyassar">الميسر</option><option value="saadi">السعدي</option><option value="ibnkathir">ابن كثير</option><option value="tabari">الطبري</option><option value="qurtubi">القرطبي</option></select>
+    <button class="pill" id="fontSize">حجم الخط</button>
+  </div>
+  <div class="sec-title"><h2>السور</h2><span>١١٤ سورة</span></div>
+  <input class="pill" id="filter" placeholder="فلتر باسم السورة أو رقمها" aria-label="فلتر السور" style="width:100%;margin-bottom:10px">
+  <div class="surah-grid" id="surahs">
+<a class="surah-card" href="surah/001.html" data-n="1" data-name="الفاتحة" data-en="The Opening">
+  <span class="no">١</span>
+  <span class="nm"><b>الفاتحة</b><small>مكية · ٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/002.html" data-n="2" data-name="البقرة" data-en="The Cow">
+  <span class="no">٢</span>
+  <span class="nm"><b>البقرة</b><small>مدنية · ٢٨٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/003.html" data-n="3" data-name="آل عمران" data-en="The Family of Imraan">
+  <span class="no">٣</span>
+  <span class="nm"><b>آل عمران</b><small>مدنية · ٢٠٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/004.html" data-n="4" data-name="النساء" data-en="The Women">
+  <span class="no">٤</span>
+  <span class="nm"><b>النساء</b><small>مدنية · ١٧٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/005.html" data-n="5" data-name="المائدة" data-en="The Table">
+  <span class="no">٥</span>
+  <span class="nm"><b>المائدة</b><small>مدنية · ١٢٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/006.html" data-n="6" data-name="الأنعام" data-en="The Cattle">
+  <span class="no">٦</span>
+  <span class="nm"><b>الأنعام</b><small>مكية · ١٦٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/007.html" data-n="7" data-name="الأعراف" data-en="The Heights">
+  <span class="no">٧</span>
+  <span class="nm"><b>الأعراف</b><small>مكية · ٢٠٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/008.html" data-n="8" data-name="الأنفال" data-en="The Spoils of War">
+  <span class="no">٨</span>
+  <span class="nm"><b>الأنفال</b><small>مدنية · ٧٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/009.html" data-n="9" data-name="التوبة" data-en="The Repentance">
+  <span class="no">٩</span>
+  <span class="nm"><b>التوبة</b><small>مدنية · ١٢٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/010.html" data-n="10" data-name="يونس" data-en="Jonas">
+  <span class="no">١٠</span>
+  <span class="nm"><b>يونس</b><small>مكية · ١٠٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/011.html" data-n="11" data-name="هود" data-en="Hud">
+  <span class="no">١١</span>
+  <span class="nm"><b>هود</b><small>مكية · ١٢٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/012.html" data-n="12" data-name="يوسف" data-en="Joseph">
+  <span class="no">١٢</span>
+  <span class="nm"><b>يوسف</b><small>مكية · ١١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/013.html" data-n="13" data-name="الرعد" data-en="The Thunder">
+  <span class="no">١٣</span>
+  <span class="nm"><b>الرعد</b><small>مدنية · ٤٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/014.html" data-n="14" data-name="ابراهيم" data-en="Abraham">
+  <span class="no">١٤</span>
+  <span class="nm"><b>ابراهيم</b><small>مكية · ٥٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/015.html" data-n="15" data-name="الحجر" data-en="The Rock">
+  <span class="no">١٥</span>
+  <span class="nm"><b>الحجر</b><small>مكية · ٩٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/016.html" data-n="16" data-name="النحل" data-en="The Bee">
+  <span class="no">١٦</span>
+  <span class="nm"><b>النحل</b><small>مكية · ١٢٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/017.html" data-n="17" data-name="الإسراء" data-en="The Night Journey">
+  <span class="no">١٧</span>
+  <span class="nm"><b>الإسراء</b><small>مكية · ١١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/018.html" data-n="18" data-name="الكهف" data-en="The Cave">
+  <span class="no">١٨</span>
+  <span class="nm"><b>الكهف</b><small>مكية · ١١٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/019.html" data-n="19" data-name="مريم" data-en="Mary">
+  <span class="no">١٩</span>
+  <span class="nm"><b>مريم</b><small>مكية · ٩٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/020.html" data-n="20" data-name="طه" data-en="Taa-Haa">
+  <span class="no">٢٠</span>
+  <span class="nm"><b>طه</b><small>مكية · ١٣٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/021.html" data-n="21" data-name="الأنبياء" data-en="The Prophets">
+  <span class="no">٢١</span>
+  <span class="nm"><b>الأنبياء</b><small>مكية · ١١٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/022.html" data-n="22" data-name="الحج" data-en="The Pilgrimage">
+  <span class="no">٢٢</span>
+  <span class="nm"><b>الحج</b><small>مدنية · ٧٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/023.html" data-n="23" data-name="المؤمنون" data-en="The Believers">
+  <span class="no">٢٣</span>
+  <span class="nm"><b>المؤمنون</b><small>مكية · ١١٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/024.html" data-n="24" data-name="النور" data-en="The Light">
+  <span class="no">٢٤</span>
+  <span class="nm"><b>النور</b><small>مدنية · ٦٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/025.html" data-n="25" data-name="الفرقان" data-en="The Criterion">
+  <span class="no">٢٥</span>
+  <span class="nm"><b>الفرقان</b><small>مكية · ٧٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/026.html" data-n="26" data-name="الشعراء" data-en="The Poets">
+  <span class="no">٢٦</span>
+  <span class="nm"><b>الشعراء</b><small>مكية · ٢٢٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/027.html" data-n="27" data-name="النمل" data-en="The Ant">
+  <span class="no">٢٧</span>
+  <span class="nm"><b>النمل</b><small>مكية · ٩٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/028.html" data-n="28" data-name="القصص" data-en="The Stories">
+  <span class="no">٢٨</span>
+  <span class="nm"><b>القصص</b><small>مكية · ٨٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/029.html" data-n="29" data-name="العنكبوت" data-en="The Spider">
+  <span class="no">٢٩</span>
+  <span class="nm"><b>العنكبوت</b><small>مكية · ٦٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/030.html" data-n="30" data-name="الروم" data-en="The Romans">
+  <span class="no">٣٠</span>
+  <span class="nm"><b>الروم</b><small>مكية · ٦٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/031.html" data-n="31" data-name="لقمان" data-en="Luqman">
+  <span class="no">٣١</span>
+  <span class="nm"><b>لقمان</b><small>مكية · ٣٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/032.html" data-n="32" data-name="السجدة" data-en="The Prostration">
+  <span class="no">٣٢</span>
+  <span class="nm"><b>السجدة</b><small>مكية · ٣٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/033.html" data-n="33" data-name="الأحزاب" data-en="The Clans">
+  <span class="no">٣٣</span>
+  <span class="nm"><b>الأحزاب</b><small>مدنية · ٧٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/034.html" data-n="34" data-name="سبإ" data-en="Sheba">
+  <span class="no">٣٤</span>
+  <span class="nm"><b>سبإ</b><small>مكية · ٥٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/035.html" data-n="35" data-name="فاطر" data-en="The Originator">
+  <span class="no">٣٥</span>
+  <span class="nm"><b>فاطر</b><small>مكية · ٤٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/036.html" data-n="36" data-name="يس" data-en="Yaseen">
+  <span class="no">٣٦</span>
+  <span class="nm"><b>يس</b><small>مكية · ٨٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/037.html" data-n="37" data-name="الصافات" data-en="Those drawn up in Ranks">
+  <span class="no">٣٧</span>
+  <span class="nm"><b>الصافات</b><small>مكية · ١٨٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/038.html" data-n="38" data-name="ص" data-en="The letter Saad">
+  <span class="no">٣٨</span>
+  <span class="nm"><b>ص</b><small>مكية · ٨٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/039.html" data-n="39" data-name="الزمر" data-en="The Groups">
+  <span class="no">٣٩</span>
+  <span class="nm"><b>الزمر</b><small>مكية · ٧٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/040.html" data-n="40" data-name="غافر" data-en="The Forgiver">
+  <span class="no">٤٠</span>
+  <span class="nm"><b>غافر</b><small>مكية · ٨٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/041.html" data-n="41" data-name="فصلت" data-en="Explained in detail">
+  <span class="no">٤١</span>
+  <span class="nm"><b>فصلت</b><small>مكية · ٥٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/042.html" data-n="42" data-name="الشورى" data-en="Consultation">
+  <span class="no">٤٢</span>
+  <span class="nm"><b>الشورى</b><small>مكية · ٥٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/043.html" data-n="43" data-name="الزخرف" data-en="Ornaments of gold">
+  <span class="no">٤٣</span>
+  <span class="nm"><b>الزخرف</b><small>مكية · ٨٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/044.html" data-n="44" data-name="الدخان" data-en="The Smoke">
+  <span class="no">٤٤</span>
+  <span class="nm"><b>الدخان</b><small>مكية · ٥٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/045.html" data-n="45" data-name="الجاثية" data-en="Crouching">
+  <span class="no">٤٥</span>
+  <span class="nm"><b>الجاثية</b><small>مكية · ٣٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/046.html" data-n="46" data-name="الأحقاف" data-en="The Dunes">
+  <span class="no">٤٦</span>
+  <span class="nm"><b>الأحقاف</b><small>مكية · ٣٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/047.html" data-n="47" data-name="محمد" data-en="Muhammad">
+  <span class="no">٤٧</span>
+  <span class="nm"><b>محمد</b><small>مدنية · ٣٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/048.html" data-n="48" data-name="الفتح" data-en="The Victory">
+  <span class="no">٤٨</span>
+  <span class="nm"><b>الفتح</b><small>مدنية · ٢٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/049.html" data-n="49" data-name="الحجرات" data-en="The Inner Apartments">
+  <span class="no">٤٩</span>
+  <span class="nm"><b>الحجرات</b><small>مدنية · ١٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/050.html" data-n="50" data-name="ق" data-en="The letter Qaaf">
+  <span class="no">٥٠</span>
+  <span class="nm"><b>ق</b><small>مكية · ٤٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/051.html" data-n="51" data-name="الذاريات" data-en="The Winnowing Winds">
+  <span class="no">٥١</span>
+  <span class="nm"><b>الذاريات</b><small>مكية · ٦٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/052.html" data-n="52" data-name="الطور" data-en="The Mount">
+  <span class="no">٥٢</span>
+  <span class="nm"><b>الطور</b><small>مكية · ٤٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/053.html" data-n="53" data-name="النجم" data-en="The Star">
+  <span class="no">٥٣</span>
+  <span class="nm"><b>النجم</b><small>مكية · ٦٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/054.html" data-n="54" data-name="القمر" data-en="The Moon">
+  <span class="no">٥٤</span>
+  <span class="nm"><b>القمر</b><small>مكية · ٥٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/055.html" data-n="55" data-name="الرحمن" data-en="The Beneficent">
+  <span class="no">٥٥</span>
+  <span class="nm"><b>الرحمن</b><small>مدنية · ٧٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/056.html" data-n="56" data-name="الواقعة" data-en="The Inevitable">
+  <span class="no">٥٦</span>
+  <span class="nm"><b>الواقعة</b><small>مكية · ٩٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/057.html" data-n="57" data-name="الحديد" data-en="The Iron">
+  <span class="no">٥٧</span>
+  <span class="nm"><b>الحديد</b><small>مدنية · ٢٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/058.html" data-n="58" data-name="المجادلة" data-en="The Pleading Woman">
+  <span class="no">٥٨</span>
+  <span class="nm"><b>المجادلة</b><small>مدنية · ٢٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/059.html" data-n="59" data-name="الحشر" data-en="The Exile">
+  <span class="no">٥٩</span>
+  <span class="nm"><b>الحشر</b><small>مدنية · ٢٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/060.html" data-n="60" data-name="الممتحنة" data-en="She that is to be examined">
+  <span class="no">٦٠</span>
+  <span class="nm"><b>الممتحنة</b><small>مدنية · ١٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/061.html" data-n="61" data-name="الصف" data-en="The Ranks">
+  <span class="no">٦١</span>
+  <span class="nm"><b>الصف</b><small>مدنية · ١٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/062.html" data-n="62" data-name="الجمعة" data-en="Friday">
+  <span class="no">٦٢</span>
+  <span class="nm"><b>الجمعة</b><small>مدنية · ١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/063.html" data-n="63" data-name="المنافقون" data-en="The Hypocrites">
+  <span class="no">٦٣</span>
+  <span class="nm"><b>المنافقون</b><small>مدنية · ١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/064.html" data-n="64" data-name="التغابن" data-en="Mutual Disillusion">
+  <span class="no">٦٤</span>
+  <span class="nm"><b>التغابن</b><small>مدنية · ١٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/065.html" data-n="65" data-name="الطلاق" data-en="Divorce">
+  <span class="no">٦٥</span>
+  <span class="nm"><b>الطلاق</b><small>مدنية · ١٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/066.html" data-n="66" data-name="التحريم" data-en="The Prohibition">
+  <span class="no">٦٦</span>
+  <span class="nm"><b>التحريم</b><small>مدنية · ١٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/067.html" data-n="67" data-name="الملك" data-en="The Sovereignty">
+  <span class="no">٦٧</span>
+  <span class="nm"><b>الملك</b><small>مكية · ٣٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/068.html" data-n="68" data-name="القلم" data-en="The Pen">
+  <span class="no">٦٨</span>
+  <span class="nm"><b>القلم</b><small>مكية · ٥٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/069.html" data-n="69" data-name="الحاقة" data-en="The Reality">
+  <span class="no">٦٩</span>
+  <span class="nm"><b>الحاقة</b><small>مكية · ٥٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/070.html" data-n="70" data-name="المعارج" data-en="The Ascending Stairways">
+  <span class="no">٧٠</span>
+  <span class="nm"><b>المعارج</b><small>مكية · ٤٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/071.html" data-n="71" data-name="نوح" data-en="Noah">
+  <span class="no">٧١</span>
+  <span class="nm"><b>نوح</b><small>مكية · ٢٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/072.html" data-n="72" data-name="الجن" data-en="The Jinn">
+  <span class="no">٧٢</span>
+  <span class="nm"><b>الجن</b><small>مكية · ٢٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/073.html" data-n="73" data-name="المزمل" data-en="The Enshrouded One">
+  <span class="no">٧٣</span>
+  <span class="nm"><b>المزمل</b><small>مكية · ٢٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/074.html" data-n="74" data-name="المدثر" data-en="The Cloaked One">
+  <span class="no">٧٤</span>
+  <span class="nm"><b>المدثر</b><small>مكية · ٥٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/075.html" data-n="75" data-name="القيامة" data-en="The Resurrection">
+  <span class="no">٧٥</span>
+  <span class="nm"><b>القيامة</b><small>مكية · ٤٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/076.html" data-n="76" data-name="الانسان" data-en="Man">
+  <span class="no">٧٦</span>
+  <span class="nm"><b>الانسان</b><small>مدنية · ٣١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/077.html" data-n="77" data-name="المرسلات" data-en="The Emissaries">
+  <span class="no">٧٧</span>
+  <span class="nm"><b>المرسلات</b><small>مكية · ٥٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/078.html" data-n="78" data-name="النبإ" data-en="The Announcement">
+  <span class="no">٧٨</span>
+  <span class="nm"><b>النبإ</b><small>مكية · ٤٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/079.html" data-n="79" data-name="النازعات" data-en="Those who drag forth">
+  <span class="no">٧٩</span>
+  <span class="nm"><b>النازعات</b><small>مكية · ٤٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/080.html" data-n="80" data-name="عبس" data-en="He frowned">
+  <span class="no">٨٠</span>
+  <span class="nm"><b>عبس</b><small>مكية · ٤٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/081.html" data-n="81" data-name="التكوير" data-en="The Overthrowing">
+  <span class="no">٨١</span>
+  <span class="nm"><b>التكوير</b><small>مكية · ٢٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/082.html" data-n="82" data-name="الإنفطار" data-en="The Cleaving">
+  <span class="no">٨٢</span>
+  <span class="nm"><b>الإنفطار</b><small>مكية · ١٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/083.html" data-n="83" data-name="المطففين" data-en="Defrauding">
+  <span class="no">٨٣</span>
+  <span class="nm"><b>المطففين</b><small>مكية · ٣٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/084.html" data-n="84" data-name="الإنشقاق" data-en="The Splitting Open">
+  <span class="no">٨٤</span>
+  <span class="nm"><b>الإنشقاق</b><small>مكية · ٢٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/085.html" data-n="85" data-name="البروج" data-en="The Constellations">
+  <span class="no">٨٥</span>
+  <span class="nm"><b>البروج</b><small>مكية · ٢٢ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/086.html" data-n="86" data-name="الطارق" data-en="The Morning Star">
+  <span class="no">٨٦</span>
+  <span class="nm"><b>الطارق</b><small>مكية · ١٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/087.html" data-n="87" data-name="الأعلى" data-en="The Most High">
+  <span class="no">٨٧</span>
+  <span class="nm"><b>الأعلى</b><small>مكية · ١٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/088.html" data-n="88" data-name="الغاشية" data-en="The Overwhelming">
+  <span class="no">٨٨</span>
+  <span class="nm"><b>الغاشية</b><small>مكية · ٢٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/089.html" data-n="89" data-name="الفجر" data-en="The Dawn">
+  <span class="no">٨٩</span>
+  <span class="nm"><b>الفجر</b><small>مكية · ٣٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/090.html" data-n="90" data-name="البلد" data-en="The City">
+  <span class="no">٩٠</span>
+  <span class="nm"><b>البلد</b><small>مكية · ٢٠ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/091.html" data-n="91" data-name="الشمس" data-en="The Sun">
+  <span class="no">٩١</span>
+  <span class="nm"><b>الشمس</b><small>مكية · ١٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/092.html" data-n="92" data-name="الليل" data-en="The Night">
+  <span class="no">٩٢</span>
+  <span class="nm"><b>الليل</b><small>مكية · ٢١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/093.html" data-n="93" data-name="الضحى" data-en="The Morning Hours">
+  <span class="no">٩٣</span>
+  <span class="nm"><b>الضحى</b><small>مكية · ١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/094.html" data-n="94" data-name="الشرح" data-en="The Consolation">
+  <span class="no">٩٤</span>
+  <span class="nm"><b>الشرح</b><small>مكية · ٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/095.html" data-n="95" data-name="التين" data-en="The Fig">
+  <span class="no">٩٥</span>
+  <span class="nm"><b>التين</b><small>مكية · ٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/096.html" data-n="96" data-name="العلق" data-en="The Clot">
+  <span class="no">٩٦</span>
+  <span class="nm"><b>العلق</b><small>مكية · ١٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/097.html" data-n="97" data-name="القدر" data-en="The Power, Fate">
+  <span class="no">٩٧</span>
+  <span class="nm"><b>القدر</b><small>مكية · ٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/098.html" data-n="98" data-name="البينة" data-en="The Evidence">
+  <span class="no">٩٨</span>
+  <span class="nm"><b>البينة</b><small>مدنية · ٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/099.html" data-n="99" data-name="الزلزلة" data-en="The Earthquake">
+  <span class="no">٩٩</span>
+  <span class="nm"><b>الزلزلة</b><small>مدنية · ٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/100.html" data-n="100" data-name="العاديات" data-en="The Chargers">
+  <span class="no">١٠٠</span>
+  <span class="nm"><b>العاديات</b><small>مكية · ١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/101.html" data-n="101" data-name="القارعة" data-en="The Calamity">
+  <span class="no">١٠١</span>
+  <span class="nm"><b>القارعة</b><small>مكية · ١١ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/102.html" data-n="102" data-name="التكاثر" data-en="Competition">
+  <span class="no">١٠٢</span>
+  <span class="nm"><b>التكاثر</b><small>مكية · ٨ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/103.html" data-n="103" data-name="العصر" data-en="The Declining Day, Epoch">
+  <span class="no">١٠٣</span>
+  <span class="nm"><b>العصر</b><small>مكية · ٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/104.html" data-n="104" data-name="الهمزة" data-en="The Traducer">
+  <span class="no">١٠٤</span>
+  <span class="nm"><b>الهمزة</b><small>مكية · ٩ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/105.html" data-n="105" data-name="الفيل" data-en="The Elephant">
+  <span class="no">١٠٥</span>
+  <span class="nm"><b>الفيل</b><small>مكية · ٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/106.html" data-n="106" data-name="قريش" data-en="Quraysh">
+  <span class="no">١٠٦</span>
+  <span class="nm"><b>قريش</b><small>مكية · ٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/107.html" data-n="107" data-name="الماعون" data-en="Almsgiving">
+  <span class="no">١٠٧</span>
+  <span class="nm"><b>الماعون</b><small>مكية · ٧ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/108.html" data-n="108" data-name="الكوثر" data-en="Abundance">
+  <span class="no">١٠٨</span>
+  <span class="nm"><b>الكوثر</b><small>مكية · ٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/109.html" data-n="109" data-name="الكافرون" data-en="The Disbelievers">
+  <span class="no">١٠٩</span>
+  <span class="nm"><b>الكافرون</b><small>مكية · ٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/110.html" data-n="110" data-name="النصر" data-en="Divine Support">
+  <span class="no">١١٠</span>
+  <span class="nm"><b>النصر</b><small>مدنية · ٣ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/111.html" data-n="111" data-name="المسد" data-en="The Palm Fibre">
+  <span class="no">١١١</span>
+  <span class="nm"><b>المسد</b><small>مكية · ٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/112.html" data-n="112" data-name="الإخلاص" data-en="Sincerity">
+  <span class="no">١١٢</span>
+  <span class="nm"><b>الإخلاص</b><small>مكية · ٤ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/113.html" data-n="113" data-name="الفلق" data-en="The Dawn">
+  <span class="no">١١٣</span>
+  <span class="nm"><b>الفلق</b><small>مكية · ٥ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+<a class="surah-card" href="surah/114.html" data-n="114" data-name="الناس" data-en="Mankind">
+  <span class="no">١١٤</span>
+  <span class="nm"><b>الناس</b><small>مكية · ٦ آية</small></span>
+  <span class="arw">‹</span>
+</a>
+  </div>
+</main>
+<footer class="site"><div class="wrap">
+  <b>القرآن الكريم</b>
+  <p>إعداد أ. أحمد البياع · مدرس اللغة العربية · <span class="wa">واتساب 01025238488</span></p>
+  <p><a class="lnk" href="about.html">المصادر وحقوقها</a> · النص القرآني من مشروع تنزيل كما هو دون تعديل</p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
+<script src="assets/home.js"></script>
+</body></html>
