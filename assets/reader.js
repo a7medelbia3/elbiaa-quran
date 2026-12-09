@@ -94,15 +94,17 @@
   function loadWords(){
     if(wdata)return Promise.resolve(wdata);
     if(wload)return wload;
-    wload=fetch('../data/words/'+pad(S.n)+'.json?v=6').then(function(r){return r.json()})
-      .then(function(d){wdata=d||{};return wdata}).catch(function(){wdata={};return wdata});
+    wload=fetch('../data/words/'+pad(S.n)+'.json?v=10').then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.json();
+    }).then(function(d){wdata=d||{};return wdata}).catch(function(){wdata=null;wload=null;return {}});
     return wload;
   }
   function loadTiming(){
     if(timings)return Promise.resolve(timings);
     if(tload)return tload;
-    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=6').then(function(r){return r.json()})
-      .then(function(d){timings=d||{};return timings}).catch(function(){timings={};return timings});
+    tload=fetch('../data/timing/'+pad(S.n)+'.json?v=10').then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.json();
+    }).then(function(d){timings=d||{};return timings}).catch(function(){timings=null;tload=null;return {}});
     return tload;
   }
   var wcard=document.getElementById('wcard');
